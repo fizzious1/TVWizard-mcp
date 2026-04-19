@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a new tool, provider, or behavior.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you're trying to solve
+      description: What's the actual user experience you want? Focus on the *what*, not the *how*.
+      placeholder: |
+        "I want to be able to …"
+        "When I say … to Claude, it should …"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal (optional)
+      description: If you have a specific idea for how to solve it.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area?
+      options:
+        - New MCP tool
+        - New streaming provider
+        - New supported platform (Samsung Tizen, LG WebOS, …)
+        - Claim / pairing UX
+        - Account / multi-household
+        - Observability / metrics
+        - Other
+      default: 0
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I've checked the existing issues and this hasn't been raised.
+          required: false

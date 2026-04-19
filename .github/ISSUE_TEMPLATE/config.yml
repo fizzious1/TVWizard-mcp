@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: General support
+    url: mailto:hi@tv.djwizard.ai
+    about: Setup help, billing questions, anything not a code issue.
+  - name: Security vulnerabilities
+    url: https://github.com/fizzious1/TVWizard-mcp/blob/main/SECURITY.md
+    about: Please email security@djwizard.ai — do NOT open a public issue.
+  - name: Business / hotels / senior-living
+    url: mailto:hotels@djwizard.ai
+    about: Multi-property and volume licensing.

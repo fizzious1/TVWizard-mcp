@@ -1,0 +1,78 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Before filing, please check
+        [troubleshooting.md](https://github.com/fizzious1/TVWizard-mcp/blob/main/docs/troubleshooting.md) —
+        most first-run issues have a known answer there.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What went wrong
+      description: One or two sentences. What did you ask Claude? What did it say? What did the TV do (or not do)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Said to Claude: "…"
+        2. Claude called tv.play_title with …
+        3. Got back: …
+    validations:
+      required: true
+
+  - type: input
+    id: relay-version
+    attributes:
+      label: Relay version
+      description: "Output of: curl -s https://tv.djwizard.ai/health"
+      placeholder: '{"status":"ok","version":"0.3.0",…}'
+    validations:
+      required: false
+
+  - type: input
+    id: bridge-version
+    attributes:
+      label: Bridge version
+      description: "Bridge app → About screen."
+      placeholder: "v0.3.0"
+    validations:
+      required: false
+
+  - type: input
+    id: country
+    attributes:
+      label: Country (ISO-3166)
+      description: Some bugs are region-specific (streaming catalogs).
+      placeholder: US, IL, GB, …
+    validations:
+      required: false
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: AI client
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Cursor
+        - Zed
+        - Home Assistant
+        - Other
+      default: 0
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, logs, hunches. Optional.

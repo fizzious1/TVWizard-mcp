@@ -1,0 +1,50 @@
+name: My TV isn't responding
+description: Specific form for when Claude says the bridge is offline or tools fail to reach the TV.
+title: "[tv offline] "
+labels: ["bridge", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most common issue. Walking through these questions
+        will usually identify the fix without us going back and forth.
+
+  - type: checkboxes
+    id: basics
+    attributes:
+      label: First-round checks
+      description: These catch ~80% of reports.
+      options:
+        - label: The TV is powered on.
+          required: false
+        - label: The TV is connected to the internet (another app works).
+          required: false
+        - label: The bridge app is installed and open on the TV.
+          required: false
+        - label: The bridge app's status screen says "connected".
+          required: false
+
+  - type: textarea
+    id: bridge-status
+    attributes:
+      label: What does the bridge app's status screen say?
+      placeholder: '"connected" / "reconnecting" / "paired, not connected" / …'
+
+  - type: input
+    id: last-working
+    attributes:
+      label: When did it last work?
+      placeholder: "2 hours ago / never / after an update"
+
+  - type: input
+    id: network-change
+    attributes:
+      label: Did anything change on your network?
+      placeholder: "New router / guest network / ISP changed / …"
+
+  - type: input
+    id: relay-health
+    attributes:
+      label: Relay health
+      description: "curl -s https://tv.djwizard.ai/health"
+      placeholder: '{"status":"ok","online_bridges":N}'
